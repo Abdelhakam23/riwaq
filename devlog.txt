@@ -1,0 +1,25 @@
+
+ ⛅️ wrangler 4.148.0 (update available 4.171.1)
+───────────────────────────────────────────────
+Using secrets defined in .dev.vars
+Your Worker has access to the following bindings:
+Binding                                                           Resource                  Mode
+env.NEXT_INC_CACHE_KV (00000000000000000000000000000000)          KV Namespace              local
+env.WORKER_SELF_REFERENCE (riwaq)                                 Worker                    local [connected]
+env.ASSETS                                                        Assets                    local
+env.NEXTJS_ENV ("(hidden)")                                       Environment Variable      local
+env.SUNNAHSOURCE_API_KEY ("(hidden)")                             Environment Variable      local
+
+
+Service bindings, Durable Object bindings, and Tail consumers connect to other Wrangler or Vite dev processes running locally, with their connection status indicated by [connected] or [not connected]. For more details, refer to https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/#local-development
+
+⎔ Starting local server...
+[wrangler:info] ✨ Parsed 1 valid header rule.
+[wrangler:info] Ready on http://127.0.0.1:8788
+[wrangler:info] GET / 200 OK (1131ms)
+[wrangler:info] GET /names 200 OK (62ms)
+[wrangler:info] GET /names 200 OK (9ms)
+[wrangler:info] GET /hadith/bukhari 200 OK (879ms)
+[wrangler:info] GET /hadith/bukhari 200 OK (26ms)
+[wrangler:info] GET / 200 OK (7ms)
+[wrangler:info] GET / 200 OK (8ms)

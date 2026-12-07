@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "riwaq",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  // Incremental cache for ISR and the fetch data cache.
+  // Replace the id with the namespace created in the dashboard before deploying.
+  "kv_namespaces": [
+    { "binding": "NEXT_INC_CACHE_KV", "id": "ae30809f7fd248988e43e42274f0acbb" }
+  ],
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "riwaq"
+    }
+  ]
+}
