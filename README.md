@@ -10,16 +10,16 @@ An Arabic-first Islamic reference site: Quran with tafsir, hadith collections, a
 | --- | --- |
 | `/` | Landing page: search, prayer times, section index, hadith of the day, names |
 | `/quran` | Index of all 114 surahs |
-| `/quran/[surah]` | Reader with the Uthmani text, Muyassar tafsir, and an English translation |
+| `/quran/[surah]` | Reader with the Arabic text, tafsir, and an English translation you can switch |
 | `/hadith` | Hadith collections |
 | `/hadith/[collection]` | Hadiths with narrator, grade, and reference |
-| `/azkar` | Adhkar categories |
-| `/duas` | Quranic supplications with their references |
+| `/azkar` | Sections of duas and adhkar |
+| `/duas` | The duas of one section, with their references |
 | `/prayer-times` | Prayer times for a chosen city, with the Hijri date |
 | `/names` | The 99 names of Allah |
 | `/seerah` | Seerah timeline |
 | `/stories` | Stories of the prophets |
-| `/search` | One search across Quran, hadith, adhkar, and names |
+| `/search` | One search across hadith, duas, and Quran topics |
 
 | Quran reader | Names |
 | --- | --- |
@@ -41,6 +41,11 @@ An Arabic-first Islamic reference site: Quran with tafsir, hadith collections, a
 
 ```bash
 npm install
+```
+
+Copy `.env.example` to `.env.local` and put the SunnahSource API key in it. Every request runs on the server, so the key never reaches the browser.
+
+```bash
 npm run dev
 ```
 
@@ -59,25 +64,29 @@ app/                 routes (App Router)
   hadith/[collection]/
 components/          one component per page section
 constants/           page copy, navigation, curated lists
-data/                the content layer's JSON files
-lib/data.ts          the only module that reads data
+data/                surah index, and the prayer times fallback
+lib/api.ts           the only module that calls the API
+lib/quran.ts         surah index lookup
 lib/prayer.ts        prayer time and Hijri date helpers
 types/               shared types
 ```
 
-Everything that reads content goes through `lib/data.ts`. Swapping the JSON files for a real API means changing that file only.
+Everything that reads content goes through `lib/api.ts`. Pages call it from the server, and each call is cached with `revalidate` so the site stays inside the API's rate limit.
 
 ## Data sources
 
 | Content | Source |
 | --- | --- |
-| Quran text (Uthmani), tafsir (Muyassar), English translation, surah index | [AlQuran Cloud](https://alquran.cloud/api) |
-| The 99 names | [AlAdhan](https://aladhan.com/asma-al-husna) |
-| Adhkar categories | [Hisn al-Muslim](https://www.hisnmuslim.com) |
-| Prayer times (fetched at request time, cached for an hour) | [AlAdhan](https://aladhan.com/prayer-times-api) |
-| Hadith JSON shape | [SunnahSource](https://sunnahsource.org) |
+| Quran text, translations, tafsir | [SunnahSource](https://sunnahsource.org) |
+| Hadith, 18 collections | [SunnahSource](https://sunnahsource.org) |
+| Duas and adhkar | [SunnahSource](https://sunnahsource.org) |
+| The 99 names | [SunnahSource](https://sunnahsource.org) |
+| Prayer times and the Hijri date | [SunnahSource](https://sunnahsource.org) |
+| Quran topics | [SunnahSource](https://sunnahsource.org) |
 
-The JSON files in `data/` are committed snapshots so the site runs offline. `data/hadith.json` is a starter set of 8 hadiths across 4 collections, and `constants/content.ts` carries Arabic meanings for 6 of the names: both are placeholders for the full collections, not the complete data.
+`data/surahs.json` holds the 114 surahs' names, verse counts, and revelation place, because the API has no surah index endpoint. `data/prayer-times.json` is only the fallback shown when the prayer times call fails.
+
+SunnahSource serves its hadith, duas, names, and topics content in English and Urdu, so those texts stay in the language the source sends.
 
 ## License
 
