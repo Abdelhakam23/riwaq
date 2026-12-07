@@ -1,6 +1,8 @@
-import { divineNames } from "@/constants/content";
+import { getNames } from "@/lib/api";
 
-export function NamesBand() {
+export async function NamesBand() {
+  const names = (await getNames())?.slice(0, 6) ?? [];
+
   return (
     <section id="names" className="bg-paper text-[#1B1A16]">
       <div className="page grid gap-12 py-20 lg:grid-cols-[300px_1fr] lg:gap-16 lg:py-24">
@@ -20,21 +22,25 @@ export function NamesBand() {
           </a>
         </div>
 
-        <div className="grid grid-cols-2 gap-px bg-[#D2C3A6] sm:grid-cols-3">
-          {divineNames.map((item) => (
-            <div
-              key={item.name}
-              className="bg-paper px-5 py-8 transition-colors hover:bg-[#E3D9C2]"
-            >
-              <p className="font-display text-[30px] leading-none text-[#1B1A16]">
-                {item.name}
-              </p>
-              <p className="mt-4 text-[11px] leading-[1.8] text-[#7A7060]">
-                {item.meaning}
-              </p>
-            </div>
-          ))}
-        </div>
+        {names.length ? (
+          <div className="grid grid-cols-2 gap-px bg-[#D2C3A6] sm:grid-cols-3">
+            {names.map((item) => (
+              <div
+                key={item.number}
+                className="bg-paper px-5 py-8 transition-colors hover:bg-[#E3D9C2]"
+              >
+                <p className="font-display text-[30px] leading-none text-[#1B1A16]">
+                  {item.arabic}
+                </p>
+                <p className="mt-4 text-[11px] leading-[1.8] text-[#7A7060]">
+                  {item.meaning}
+                </p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-[12px] text-[#7A7060]">تعذّر تحميل الأسماء الآن.</p>
+        )}
       </div>
     </section>
   );

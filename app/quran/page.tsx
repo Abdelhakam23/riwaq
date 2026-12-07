@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PageHead } from "@/components/page-head";
 import { ArrowIcon } from "@/components/ui/icons";
-import { surahList } from "@/lib/data";
+import { surahList } from "@/lib/quran";
 import { toArabic } from "@/lib/arabic";
 
 export const metadata = { title: "فهرس السور — رواق" };

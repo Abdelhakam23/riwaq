@@ -1,19 +1,22 @@
 import { PinIcon } from "@/components/ui/icons";
 import { toArabic } from "@/lib/arabic";
+import { getPrayerTimes } from "@/lib/api";
 import {
+  DEFAULT_CITY,
   PRAYER_LABELS,
   cairoClock,
-  hijriDate,
+  hijriLabel,
+  methodLabel,
   prayerOrder,
   remainingLabel,
   toMinutes,
-  weekday,
   type PrayerTimes,
 } from "@/lib/prayer";
-import prayerTimes from "@/data/prayer-times.json";
+import fallback from "@/data/prayer-times.json";
 
-export function PrayerBar() {
-  const times = prayerTimes.times as PrayerTimes;
+export async function PrayerBar() {
+  const data = await getPrayerTimes(DEFAULT_CITY.city, DEFAULT_CITY.country);
+  const times = (data?.timings ?? fallback.times) as PrayerTimes;
   const now = cairoClock();
   const minutes = prayerOrder.map((key) => toMinutes(times[key]));
 
@@ -33,14 +36,16 @@ export function PrayerBar() {
           <div>
             <p className="flex items-center gap-2 text-[13px] text-bone">
               <PinIcon className="h-[15px] w-[15px] text-faint" />
-              {prayerTimes.city}
+              {DEFAULT_CITY.name}
             </p>
-            <p className="mt-2 text-[11px] text-faint">
-              {weekday()} · {hijriDate()}
-            </p>
+            {data ? (
+              <p className="mt-2 text-[11px] text-faint">
+                {data.date.hijri.weekday_ar} · {hijriLabel(data.date.hijri)}
+              </p>
+            ) : null}
           </div>
           <div className="flex items-center gap-5 text-[11px] text-faint">
-            <span>{prayerTimes.method}</span>
+            <span>{methodLabel(data?.method)}</span>
             <a href="#prayer" className="transition-colors hover:text-bone">
               تغيير المدينة
             </a>
