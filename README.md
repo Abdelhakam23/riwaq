@@ -67,16 +67,17 @@ types/               shared types
 
 Everything that reads content goes through `lib/data.ts`. Swapping the JSON files for a real API means changing that file only.
 
-## Data
+## Data sources
 
-The content comes from public sources:
+| Content | Source |
+| --- | --- |
+| Quran text (Uthmani), tafsir (Muyassar), English translation, surah index | [AlQuran Cloud](https://alquran.cloud/api) |
+| The 99 names | [AlAdhan](https://aladhan.com/asma-al-husna) |
+| Adhkar categories | [Hisn al-Muslim](https://www.hisnmuslim.com) |
+| Prayer times (fetched at request time, cached for an hour) | [AlAdhan](https://aladhan.com/prayer-times-api) |
+| Hadith JSON shape | [SunnahSource](https://sunnahsource.org) |
 
-- Quran text, tafsir, and translations: [AlQuran Cloud](https://alquran.cloud/api)
-- Prayer times: [AlAdhan](https://aladhan.com/prayer-times-api)
-- Adhkar: [Hisn al-Muslim](https://www.hisnmuslim.com)
-- Hadith and the site's JSON shape follow [SunnahSource](https://sunnahsource.org)
-
-The hadith set currently holds a small starter collection. The data layer is shaped to take the full collections.
+The JSON files in `data/` are committed snapshots so the site runs offline. `data/hadith.json` is a starter set of 8 hadiths across 4 collections, and `constants/content.ts` carries Arabic meanings for 6 of the names: both are placeholders for the full collections, not the complete data.
 
 ## License
 
