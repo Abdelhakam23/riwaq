@@ -7,11 +7,6 @@ export type SectionItem = {
   href: string;
 };
 
-export type NameItem = {
-  name: string;
-  meaning: string;
-};
-
 export type AdhkarItem = {
   title: string;
   timing: string;

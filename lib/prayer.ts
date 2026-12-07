@@ -1,4 +1,5 @@
 import { toArabic } from "@/lib/arabic";
+import type { PrayerData } from "@/types/api";
 
 export type PrayerKey = "fajr" | "sunrise" | "dhuhr" | "asr" | "maghrib" | "isha";
 
@@ -17,6 +18,13 @@ const ORDER: PrayerKey[] = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"
 
 export const prayerOrder = ORDER;
 
+export const DEFAULT_CITY = {
+  slug: "cairo",
+  name: "القاهرة",
+  city: "Cairo",
+  country: "Egypt",
+};
+
 export const toMinutes = (time: string): number => {
   const [hours, minutes] = time.split(":").map(Number);
   return hours * 60 + minutes;
@@ -32,13 +40,6 @@ export const cairoClock = (date = new Date()): number => {
   return toMinutes(parts);
 };
 
-export const nextPrayer = (times: PrayerTimes, now = cairoClock()) => {
-  const key = ORDER.find((item) => toMinutes(times[item]) > now) ?? "fajr";
-  const target = toMinutes(times[key]);
-  const remaining = (target - now + 1440) % 1440;
-  return { key, remaining };
-};
-
 export const remainingLabel = (minutes: number): string => {
   if (minutes <= 0) return "الآن";
   if (minutes < 60) return `بعد ${toArabic(minutes)} د`;
@@ -49,16 +50,20 @@ export const remainingLabel = (minutes: number): string => {
     : `بعد ${toArabic(hours)} س ${toArabic(rest)} د`;
 };
 
-export const hijriDate = (date = new Date()): string =>
-  new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Africa/Cairo",
-  }).format(date);
+export const hijriLabel = (hijri: PrayerData["date"]["hijri"]): string =>
+  `${toArabic(hijri.day)} ${hijri.month.name_ar} ${toArabic(hijri.year)}`;
 
-export const weekday = (date = new Date()): string =>
-  new Intl.DateTimeFormat("ar-EG", {
-    weekday: "long",
-    timeZone: "Africa/Cairo",
-  }).format(date);
+const METHOD_LABELS: Record<number, string> = {
+  1: "جامعة العلوم الإسلامية بكراتشي",
+  2: "الجمعية الإسلامية لأمريكا الشمالية",
+  3: "رابطة العالم الإسلامي",
+  4: "أم القرى",
+  5: "الهيئة المصرية العامة للمساحة",
+  8: "منطقة الخليج",
+  9: "الكويت",
+  10: "قطر",
+  13: "رئاسة الشؤون الدينية التركية",
+};
+
+export const methodLabel = (method?: PrayerData["method"]): string =>
+  method ? METHOD_LABELS[method.id] ?? method.name : "";
